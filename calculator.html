@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Calculator</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #1a1a2e;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+      }
+
+      .container {
+        background-color: #16213e;
+        padding: 40px 10px;
+        border-radius: 15px;
+        width: 500px;
+        text-align: center;
+      }
+
+      h1 {
+        color: #e94560;
+        font-size: 2rem;
+        margin-bottom: 30px;
+      }
+
+      .inputs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      input[type="number"] {
+        flex: 1;
+        padding: 12px 15px;
+        border-radius: 8px;
+        border: 2px solid #e94560;
+        background: #1a1a2e;
+        color: white;
+        font-size: 1rem;
+        text-align: center;
+      }
+
+      .buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 25px;
+      }
+
+      button {
+        padding: 15px;
+        background-color: #e94560;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      button:hover {
+        background-color: #c73652;
+      }
+
+      #result {
+        color: white;
+        font-size: 1.3rem;
+        background-color: #1a1a2e;
+        padding: 15px;
+        border-radius: 8px;
+        min-height: 50px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Calculator</h1>
+
+      <div class="inputs">
+        <input type="number" id="number1" placeholder="Number 1" />
+        <input type="number" id="number2" placeholder="Number 2" />
+      </div>
+
+      <div class="buttons">
+        <button onclick="calculate('+')">Add +</button>
+        <button onclick="calculate('-')">Subtract -</button>
+        <button onclick="calculate('*')">Multiply ×</button>
+        <button onclick="calculate('/')">Divide ÷</button>
+      </div>
+
+      <div id="result">Enter numbers and pick an operation</div>
+    </div>
+
+    <script>
+      function calculate(operator) {
+        const num1 = Number(document.getElementById("number1").value);
+        const num2 = Number(document.getElementById("number2").value);
+
+        if (document.getElementById("number1").value === "" ||
+            document.getElementById("number2").value === "") {
+          document.getElementById("result").textContent = "Please enter both numbers!";
+          return;
+        }
+
+        let answer;
+
+        if (operator === "+") answer = num1 + num2;
+        if (operator === "-") answer = num1 - num2;
+        if (operator === "*") answer = num1 * num2;
+        if (operator === "/") {
+          if (num2 === 0) {
+            document.getElementById("result").textContent = "Can't divide by zero!";
+            return;
+          }
+          answer = num1 / num2;
+        }
+
+        document.getElementById("result").textContent = "Answer: " + answer;
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Tip Calculator</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #1a1a2e;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+      }
+
+      .container {
+        background-color: #16213e;
+        padding: 40px;
+        border-radius: 15px;
+        width: 420px;
+        text-align: center;
+      }
+
+      h1 {
+        color: #e94560;
+        font-size: 2rem;
+        margin-bottom: 30px;
+      }
+
+      input[type="number"] {
+        width: 100%;
+        padding: 12px 15px;
+        border-radius: 8px;
+        border: 2px solid #e94560;
+        background: #1a1a2e;
+        color: white;
+        font-size: 1rem;
+        margin-bottom: 15px;
+        text-align: center;
+      }
+
+      button {
+        width: 100%;
+        padding: 15px;
+        background-color: #e94560;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        font-weight: bold;
+        margin-bottom: 25px;
+      }
+
+      button:hover {
+        background-color: #c73652;
+      }
+
+      .results {
+        background-color: #1a1a2e;
+        border-radius: 8px;
+        padding: 20px;
+      }
+
+      .result-row {
+        display: flex;
+        justify-content: space-between;
+        color: white;
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+      }
+
+      .result-row:last-child {
+        margin-bottom: 0;
+        color: #e94560;
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+
+      label {
+        color: white;
+        display: block;
+        text-align: left;
+        margin-bottom: 6px;
+        font-size: 0.95rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Tip Calculator</h1>
+
+      <label>Bill Amount ($)</label>
+      <input type="number" id="bill" placeholder="e.g. 50" />
+
+      <label>Tip Percentage (%)</label>
+      <input type="number" id="percent" placeholder="e.g. 15" />
+
+      <button onclick="calculate()">Calculate</button>
+
+      <div class="results">
+        <div class="result-row">
+          <span>Tip Amount:</span>
+          <span id="tipAmount">-</span>
+        </div>
+        <div class="result-row">
+          <span>Total Bill:</span>
+          <span id="total">-</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function calculate() {
+        const bill = Number(document.getElementById("bill").value);
+        const percent = Number(document.getElementById("percent").value);
+
+        if (!bill || !percent) {
+          document.getElementById("tipAmount").textContent = "Enter both values!";
+          document.getElementById("total").textContent = "";
+          return;
+        }
+
+        const tip = bill * (percent / 100);
+        const total = bill + tip;
+
+        document.getElementById("tipAmount").textContent = "$" + tip.toFixed(2);
+        document.getElementById("total").textContent = "$" + total.toFixed(2);
+      }
+    </script>
+  </body>
+</html>

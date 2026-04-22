@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Stopwatch</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #1a1a2e;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+      }
+
+      .container {
+        background-color: #16213e;
+        padding: 50px;
+        border-radius: 15px;
+        text-align: center;
+      }
+
+      h1 {
+        color: #e94560;
+        font-size: 2rem;
+        margin-bottom: 40px;
+      }
+
+      #display {
+        color: white;
+        font-size: 5rem;
+        font-weight: bold;
+        margin-bottom: 40px;
+        letter-spacing: 4px;
+      }
+
+      .buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+      }
+
+      button {
+        padding: 15px 30px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      #startBtn {
+        background-color: #e94560;
+        color: white;
+      }
+
+      #stopBtn {
+        background-color: #444;
+        color: white;
+      }
+
+      #resetBtn {
+        background-color: #222;
+        color: white;
+        border: 2px solid #e94560;
+      }
+
+      button:hover {
+        opacity: 0.8;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Stopwatch</h1>
+
+      <div id="display">00:00:00</div>
+
+      <div class="buttons">
+        <button id="startBtn" onclick="start()">Start</button>
+        <button id="stopBtn" onclick="stop()">Stop</button>
+        <button id="resetBtn" onclick="reset()">Reset</button>
+      </div>
+    </div>
+
+    <script>
+      let timer = null;
+      let hours = 0;
+      let minutes = 0;
+      let seconds = 0;
+
+      function update() {
+        seconds++;
+        if (seconds === 60) {
+          seconds = 0;
+          minutes++;
+        }
+        if (minutes === 60) {
+          minutes = 0;
+          hours++;
+        }
+
+        const h = String(hours).padStart(2, "0");
+        const m = String(minutes).padStart(2, "0");
+        const s = String(seconds).padStart(2, "0");
+
+        document.getElementById("display").textContent = h + ":" + m + ":" + s;
+      }
+
+      function start() {
+        if (timer !== null) return;
+        timer = setInterval(update, 1000);
+      }
+
+      function stop() {
+        clearInterval(timer);
+        timer = null;
+      }
+
+      function reset() {
+        stop();
+        hours = 0;
+        minutes = 0;
+        seconds = 0;
+        document.getElementById("display").textContent = "00:00:00";
+      }
+    </script>
+  </body>
+</html>
